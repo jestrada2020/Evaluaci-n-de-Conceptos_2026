@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Capítulo 3 Desigualdades | Evaluación: Solución de Problemas (Integración)</title>
+  <meta name="description" content="Libro de cuestionarios interactivos para evaluar conceptos de Cálculo diferencial e integral." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Capítulo 3 Desigualdades | Evaluación: Solución de Problemas (Integración)" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="Libro de cuestionarios interactivos para evaluar conceptos de Cálculo diferencial e integral." />
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Capítulo 3 Desigualdades | Evaluación: Solución de Problemas (Integración)" />
+  
+  <meta name="twitter:description" content="Libro de cuestionarios interactivos para evaluar conceptos de Cálculo diferencial e integral." />
+  
+
+<meta name="author" content="Curso de Cálculo" />
+
+
+<meta name="date" content="2026-05-31" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="conjuntos-1.html"/>
+<link rel="next" href="funciones-y-sus-gráficas.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<style>
+/* Botones de control del capítulo */
+.quiz-controls {
+  margin: 40px 0 20px 0;
+  padding: 20px;
+  background: #f6f8fa;
+  border-radius: 10px;
+  border: 1px solid #d0d7de;
+  text-align: center;
+}
+.quiz-controls h3 {
+  margin: 0 0 14px 0;
+  font-size: 1.15em;
+  color: #1f2328;
+}
+.quiz-controls .btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.quiz-controls button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  transition: opacity .2s;
+}
+.quiz-controls button:hover { opacity: .9; }
+.quiz-btn-progress { background: #2ea44f; }
+.quiz-btn-reset { background: #f0883e; }
+.quiz-btn-exit { background: #cf222e; }
+
+.quiz-progress-panel {
+  display: none;
+  margin-top: 18px;
+  padding: 18px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #d0d7de;
+  text-align: left;
+}
+.quiz-progress-panel.visible { display: block; }
+.quiz-progress-panel h4 {
+  margin: 0 0 12px 0;
+  font-size: 1.05em;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+.quiz-progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.quiz-progress-table th,
+.quiz-progress-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+.quiz-progress-table th {
+  background: #edf2f7;
+  font-weight: 700;
+  color: #4a5568;
+}
+.quiz-progress-bar-bg {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.quiz-progress-bar-fill {
+  height: 100%;
+  background: #4d96ff;
+  border-radius: 999px;
+  transition: width .5s ease;
+}
+
+/* Banner de salida */
+.quiz-exit-banner {
+  display: none;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: #dafbe1;
+  color: #1a7f37;
+  border: 1px solid #b4eeca;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+.quiz-exit-banner.visible { display: block; }
+</style>
+
+<script>
+// ===== Motor de cuestionarios del lado del cliente =====
+(function() {
+  window.quizRegistry = window.quizRegistry || [];
+
+  var storagePrefix = function() {
+    return 'quiz_' + window.location.pathname;
+  };
+
+  // Fisher-Yates shuffle
+  function shuffleArray(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function getOrder(n, key) {
+    var stored = localStorage.getItem(key);
+    if (stored) return JSON.parse(stored);
+    var arr = [];
+    for (var i = 0; i < n; i++) arr.push(i);
+    shuffleArray(arr);
+    localStorage.setItem(key, JSON.stringify(arr));
+    return arr;
+  }
+
+  function saveQuizState(qid, state) {
+    localStorage.setItem(storagePrefix() + '_' + qid, JSON.stringify(state));
+  }
+
+  function loadQuizState(qid) {
+    var raw = localStorage.getItem(storagePrefix() + '_' + qid);
+    return raw ? JSON.parse(raw) : null;
+  }
+
+  function typesetMath(element) {
+    if (typeof MathJax === 'undefined') return;
+    if (MathJax.Hub) {
+      MathJax.Hub.Queue(["Typeset", MathJax.Hub, element]);
+    } else if (MathJax.typesetPromise) {
+      MathJax.typesetPromise([element]);
+    }
+  }
+
+  function findQuizData(qid) {
+    for (var i = 0; i < window.quizRegistry.length; i++) {
+      if (window.quizRegistry[i].qid === qid) return window.quizRegistry[i];
+    }
+    return null;
+  }
+
+  window.checkQuiz = function(qid) {
+    var data = findQuizData(qid);
+    if (!data) return;
+    var container = document.getElementById(qid);
+    var feedback = document.getElementById('feedback-' + qid);
+    var inputs = container.querySelectorAll('input[name="' + qid + '"]');
+    var selected = [];
+    for (var i = 0; i < inputs.length; i++) {
+      if (inputs[i].checked) selected.push(parseInt(inputs[i].value));
+    }
+
+    if (selected.length === 0) {
+      feedback.style.display = 'block';
+      feedback.className = 'quiz-feedback incorrect';
+      feedback.innerHTML = 'Por favor selecciona al menos una respuesta.';
+      return;
+    }
+
+    var isCorrect = false;
+    if (data.inputType === 'radio') {
+      isCorrect = selected.length === 1 && data.answers[selected[0]].correct;
+    } else {
+      var correctOnes = [];
+      for (var c = 0; c < data.answers.length; c++) {
+        if (data.answers[c].correct) correctOnes.push(data.answers[c].originalIndex);
+      }
+      if (selected.length !== correctOnes.length) {
+        isCorrect = false;
+      } else {
+        isCorrect = true;
+        for (var s = 0; s < selected.length; s++) {
+          if (correctOnes.indexOf(selected[s]) === -1) { isCorrect = false; break; }
+        }
+      }
+    }
+
+    if (isCorrect) {
+      feedback.style.display = 'block';
+      feedback.className = 'quiz-feedback correct';
+      feedback.innerHTML = '✓ ' + data.correctMsg;
+      for (var k = 0; k < inputs.length; k++) inputs[k].disabled = true;
+      var btn = container.querySelector('.quiz-btn');
+      if (btn) btn.style.display = 'none';
+      saveQuizState(qid, {correct: true, selected: selected});
+    } else {
+      feedback.style.display = 'block';
+      feedback.className = 'quiz-feedback incorrect';
+      feedback.innerHTML = '✗ ' + data.incorrectMsg;
+      if (!data.allowRetry) {
+        for (var k2 = 0; k2 < inputs.length; k2++) inputs[k2].disabled = true;
+        var btn2 = container.querySelector('.quiz-btn');
+        if (btn2) btn2.style.display = 'none';
+      }
+      saveQuizState(qid, {correct: false, selected: selected});
+    }
+  };
+
+  function renderQuiz(data) {
+    var placeholder = document.querySelector('.quiz-placeholder[data-qid="' + data.qid + '"]');
+    if (!placeholder) return;
+
+    var orderKey = storagePrefix() + '_order_' + data.qid;
+    var order = data.randomOrder ? getOrder(data.answers.length, orderKey) : Array.from({length: data.answers.length}, function(_, i) { return i; });
+
+    var html = '<div class="quiz-container" id="' + data.qid + '">';
+    html += '<div class="quiz-question">' + data.text + '</div>';
+    if (data.isRank) html += '<div class="quiz-question"><em>Seleccione el orden correcto:</em></div>';
+    html += '<div class="quiz-options">';
+    for (var i = 0; i < order.length; i++) {
+      var ans = data.answers[order[i]];
+      html += '<label><input type="' + data.inputType + '" name="' + data.qid + '" value="' + ans.originalIndex + '"> ' + ans.text + '</label>';
+    }
+    html += '</div>';
+    html += '<button class="quiz-btn" onclick="checkQuiz(\'' + data.qid + '\')">' + data.submitButton + '</button>';
+    html += '<div class="quiz-feedback" id="feedback-' + data.qid + '"></div>';
+    html += '</div>';
+
+    placeholder.outerHTML = html;
+
+    // Restaurar estado previo
+    var state = loadQuizState(data.qid);
+    if (state) {
+      var container = document.getElementById(data.qid);
+      var inputs = container.querySelectorAll('input[name="' + data.qid + '"]');
+      for (var j = 0; j < inputs.length; j++) {
+        if (state.selected.indexOf(parseInt(inputs[j].value)) !== -1) {
+          inputs[j].checked = true;
+        }
+      }
+      if (state.correct) {
+        for (var j2 = 0; j2 < inputs.length; j2++) inputs[j2].disabled = true;
+        var btn = container.querySelector('.quiz-btn');
+        if (btn) btn.style.display = 'none';
+        var fb = document.getElementById('feedback-' + data.qid);
+        fb.style.display = 'block'; fb.className = 'quiz-feedback correct';
+        fb.innerHTML = '✓ ' + data.correctMsg;
+      } else if (!data.allowRetry) {
+        for (var j3 = 0; j3 < inputs.length; j3++) inputs[j3].disabled = true;
+        var btn3 = container.querySelector('.quiz-btn');
+        if (btn3) btn3.style.display = 'none';
+        var fb3 = document.getElementById('feedback-' + data.qid);
+        fb3.style.display = 'block'; fb3.className = 'quiz-feedback incorrect';
+        fb3.innerHTML = '✗ ' + data.incorrectMsg;
+      }
+    }
+
+    // Typeset MathJax sobre el quiz recién insertado
+    var inserted = document.getElementById(data.qid);
+    if (inserted) typesetMath(inserted);
+  }
+
+  function renderAllQuizzes() {
+    for (var i = 0; i < window.quizRegistry.length; i++) {
+      renderQuiz(window.quizRegistry[i]);
+    }
+  }
+
+  // ===== Botones de control =====
+  function insertControlButtons() {
+    var target = document.querySelector('.page-inner');
+    if (!target) target = document.body;
+
+    var div = document.createElement('div');
+    div.className = 'quiz-controls';
+    div.innerHTML =
+      '<h3>📊 Panel de Control de la Evaluación</h3>' +
+      '<div class="btn-row">' +
+      '<button class="quiz-btn-progress" onclick="showQuizProgress()">Ver Progreso</button>' +
+      '<button class="quiz-btn-reset" onclick="resetQuizChapter()">🔄 Reiniciar Evaluación</button>' +
+      '<button class="quiz-btn-exit" onclick="exitQuizChapter()">🚪 Salir y Resetear</button>' +
+      '</div>' +
+      '<div class="quiz-progress-panel" id="quiz-progress-panel">' +
+      '<h4>Reporte de Progreso</h4>' +
+      '<div id="quiz-progress-content"></div>' +
+      '</div>';
+    target.appendChild(div);
+  }
+
+  window.showQuizProgress = function() {
+    var panel = document.getElementById('quiz-progress-panel');
+    var content = document.getElementById('quiz-progress-content');
+    if (!panel || !content) return;
+
+    var total = window.quizRegistry.length;
+    var correct = 0;
+    var rows = '';
+    for (var i = 0; i < window.quizRegistry.length; i++) {
+      var data = window.quizRegistry[i];
+      var state = loadQuizState(data.qid);
+      var status = '';
+      var attempts = state ? (state.correct ? '1 intento' : 'Varios intentos') : 'Sin responder';
+      if (state && state.correct) {
+        correct++;
+        status = '<span style="color:#2ea44f;font-weight:bold;">✔ Correcto</span>';
+      } else if (state) {
+        status = '<span style="color:#cf222e;font-weight:bold;">❌ Incorrecto</span>';
+      } else {
+        status = '<span style="color:#8c959f;">— Pendiente</span>';
+      }
+      rows += '<tr><td>Pregunta ' + (i + 1) + '</td><td>' + status + '</td><td>' + attempts + '</td></tr>';
+    }
+
+    var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    var html = '<p>Has respondido correctamente <strong>' + correct + '</strong> de <strong>' + total + '</strong> preguntas.</p>';
+    html += '<div class="quiz-progress-bar-bg"><div class="quiz-progress-bar-fill" style="width:' + pct + '%"></div></div>';
+    html += '<table class="quiz-progress-table"><thead><tr><th>Pregunta</th><th>Estado</th><th>Intentos</th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+    // Panel de envío de resultados a Google Forms (Réplica del original Shiny UI)
+    html += '<div class="google-form-panel" style="margin-top: 30px; padding: 24px; border-radius: 12px; background-color: #f0fdf4; border: 1px solid #bbf7d0; font-family: sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: left;">';
+    html += '<h3 style="color: #14532d; margin-top: 0; margin-bottom: 16px; font-weight: bold; border-bottom: 2px solid #86efac; padding-bottom: 8px;">📤 Enviar Resultados al Formulario de Google</h3>';
+    html += '<p style="color: #166534; margin-bottom: 16px; font-size: 14px;">Completa tus datos personales y haz clic en el botón para enviar tu calificación al formulario oficial.</p>';
+    
+    html += '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">';
+    html += '  <div style="display:flex; flex-direction:column; gap:4px;"><label style="font-size:12.5px; font-weight:600; color:#14532d;">Apellidos completos y nombres</label><input type="text" id="gf_nombre" style="padding: 8px 12px; border: 1px solid #86efac; border-radius: 6px; font-size:14px; outline:none; color: #2D3748;" placeholder="Ej. Pérez Gómez Juan"></div>';
+    html += '  <div style="display:flex; flex-direction:column; gap:4px;"><label style="font-size:12.5px; font-weight:600; color:#14532d;">Correo más usado por el estudiante</label><input type="email" id="gf_correo" style="padding: 8px 12px; border: 1px solid #86efac; border-radius: 6px; font-size:14px; outline:none; color: #2D3748;" placeholder="Ej. juan.perez@correo.com"></div>';
+    html += '  <div style="display:flex; flex-direction:column; gap:4px;"><label style="font-size:12.5px; font-weight:600; color:#14532d;">Programa del estudiante</label><input type="text" id="gf_programa" style="padding: 8px 12px; border: 1px solid #86efac; border-radius: 6px; font-size:14px; outline:none; color: #2D3748;" placeholder="Ej. Ingeniería de Sistemas"></div>';
+    html += '  <div style="display:flex; flex-direction:column; gap:4px;"><label style="font-size:12.5px; font-weight:600; color:#14532d;">Cédula o TID</label><input type="text" id="gf_cedula" style="padding: 8px 12px; border: 1px solid #86efac; border-radius: 6px; font-size:14px; outline:none; color: #2D3748;" placeholder="Ej. 10203040"></div>';
+    html += '</div>';
+    
+    html += '<button onclick="submitStudentQuizResults(' + correct + ', ' + total + ')" style="background-color: #16a34a; border-color: #16a34a; color: white; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.2s;">🚀 Enviar Resultados al Formulario</button>';
+    html += '<div id="gf_status" style="margin-top: 12px; font-size: 14px;"></div>';
+    html += '</div>';
+
+    content.innerHTML = html;
+    
+    // Cargar campos guardados de localStorage (usando prefijo original gf_)
+    var fields = ['nombre', 'correo', 'programa', 'cedula'];
+    fields.forEach(function(f) {
+      var saved = localStorage.getItem('gf_' + f);
+      var el = document.getElementById('gf_' + f);
+      if (saved && el) { el.value = saved; }
+    });
+    
+    // Escuchar cambios para auto-guardar en localStorage
+    fields.forEach(function(f) {
+      var el = document.getElementById('gf_' + f);
+      if (el) {
+        el.addEventListener('input', function(e) {
+          localStorage.setItem('gf_' + f, e.target.value);
+        });
+      }
+    });
+
+    panel.classList.toggle('visible');
+  };
+
+  window.submitStudentQuizResults = function(correct, total) {
+    var nombre = document.getElementById('gf_nombre').value.trim();
+    var correo = document.getElementById('gf_correo').value.trim();
+    var programa = document.getElementById('gf_programa').value.trim();
+    var cedula = document.getElementById('gf_cedula').value.trim();
+    var statusEl = document.getElementById('gf_status');
+
+    // Validar campos personales obligatorios antes de iniciar a contestar el formulario de Google
+    if (!nombre || !correo || !programa || !cedula) {
+      statusEl.innerHTML = "<div style='color: #991b1b; background: #fee2e2; padding: 10px; border-radius: 6px; border: 1px solid #fecaca;'>⚠️ Por favor completa todos los campos de información clave antes de enviar.</div>";
+      return;
+    }
+
+    // Nombre de la evaluación actual
+    var chapterTitle = document.querySelector('h1') ? document.querySelector('h1').innerText : document.title;
+    chapterTitle = chapterTitle.replace(/^\d+(\.\d+)*\s*/, '').trim();
+
+    var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    var resultado_texto = 'Evaluación: ' + chapterTitle + ' | Correctas: ' + correct + '/' + total + ' (' + pct + '%)';
+
+    const FORM_POST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd-SLBcyxk5GVRp91OTQ0_c10OhSoRzCaxtQmUpz9E4pWkk4A/formResponse";
+
+    // 1. Crear Iframe invisible para capturar la redirección morada
+    const iframe = document.createElement("iframe");
+    iframe.name = "hidden_iframe_" + Date.now();
+    iframe.style.display = "none";
+    document.body.appendChild(iframe);
+
+    // 2. Crear el formulario HTML temporal
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = FORM_POST_URL;
+    form.target = iframe.name;
+    form.style.display = "none";
+
+    // 3. Mapear datos a los entries correspondientes del Google Form
+    const mapData = {
+      "entry.2107955067": nombre,
+      "entry.1999475006": correo,
+      "entry.74283970":   programa,
+      "entry.122404303":  cedula,
+      "entry.330649717":  resultado_texto
+    };
+
+    Object.entries(mapData).forEach(([entryKey, valor]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = entryKey;
+      input.value = valor || "N/A";
+      form.appendChild(input);
+    });
+
+    // 4. Adjuntar, enviar y destruir
+    document.body.appendChild(form);
+    form.submit();
+
+    statusEl.innerHTML = "<div style='color: #14532d; background: #dcfce7; padding: 10px; border-radius: 6px; border: 1px solid #bbf7d0; font-weight: 600;'>✅ ¡Resultados registrados exitosamente en la hoja oficial de Google Sheets!</div>";
+
+    setTimeout(() => {
+      form.remove();
+      iframe.remove();
+    }, 5000);
+  };
+
+
+  window.resetQuizChapter = function() {
+    var prefix = storagePrefix();
+    Object.keys(localStorage).forEach(function(key) {
+      if (key.indexOf(prefix) === 0) localStorage.removeItem(key);
+    });
+    window.location.reload();
+  };
+
+  window.exitQuizChapter = function() {
+    var prefix = storagePrefix();
+    Object.keys(localStorage).forEach(function(key) {
+      if (key.indexOf(prefix) === 0) localStorage.removeItem(key);
+    });
+    window.location.search = '?status=exit';
+  };
+
+  function showExitBanner() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('status') === 'exit') {
+      var target = document.querySelector('.page-inner');
+      if (target) {
+        var banner = document.createElement('div');
+        banner.className = 'quiz-exit-banner visible';
+        banner.innerHTML = '🚪 <strong>¡Has salido con éxito!</strong> El cuestionario ha sido reiniciado por completo. Tus intentos se borraron y las opciones han sido reorganizadas aleatoriamente. Puedes comenzar a resolverlo nuevamente cuando lo desees.';
+        target.insertBefore(banner, target.firstChild);
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    showExitBanner();
+    renderAllQuizzes();
+    insertControlButtons();
+  });
+})();
+</script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Cálculo: Evaluación de Conceptos</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Prefacio</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#estructura-del-libro"><i class="fa fa-check"></i>Estructura del libro</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#instrucciones-de-uso"><i class="fa fa-check"></i>Instrucciones de uso</a></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="conjuntos.html"><a href="conjuntos.html"><i class="fa fa-check"></i><b>1</b> Conjuntos</a></li>
+<li class="chapter" data-level="2" data-path="conjuntos-1.html"><a href="conjuntos-1.html"><i class="fa fa-check"></i><b>2</b> Conjuntos</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="conjuntos-1.html"><a href="conjuntos-1.html#números-reales"><i class="fa fa-check"></i><b>2.1</b> Números Reales</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="desigualdades.html"><a href="desigualdades.html"><i class="fa fa-check"></i><b>3</b> Desigualdades</a></li>
+<li class="chapter" data-level="4" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html"><i class="fa fa-check"></i><b>4</b> Funciones y sus Gráficas</a>
+<ul>
+<li class="chapter" data-level="4.0.1" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-a-evaluación-de-funciones"><i class="fa fa-check"></i><b>4.0.1</b> Categoría A: Evaluación de Funciones</a></li>
+<li class="chapter" data-level="4.0.2" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-b-dominio-y-rango-desde-gráficas-interactivas"><i class="fa fa-check"></i><b>4.0.2</b> Categoría B: Dominio y Rango desde Gráficas Interactivas</a></li>
+<li class="chapter" data-level="4.0.3" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-c-dominio-de-funciones-algebraicas"><i class="fa fa-check"></i><b>4.0.3</b> Categoría C: Dominio de Funciones Algebraicas</a></li>
+<li class="chapter" data-level="4.0.4" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-d-prueba-de-la-línea-vertical"><i class="fa fa-check"></i><b>4.0.4</b> Categoría D: Prueba de la Línea Vertical</a></li>
+<li class="chapter" data-level="4.0.5" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-e-transformaciones-de-gráficas"><i class="fa fa-check"></i><b>4.0.5</b> Categoría E: Transformaciones de Gráficas</a></li>
+<li class="chapter" data-level="4.0.6" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-f-operaciones-de-funciones-y-composición"><i class="fa fa-check"></i><b>4.0.6</b> Categoría F: Operaciones de Funciones y Composición</a></li>
+<li class="chapter" data-level="4.0.7" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-g-simetrías---par-impar-o-ninguna"><i class="fa fa-check"></i><b>4.0.7</b> Categoría G: Simetrías - Par, Impar o Ninguna</a></li>
+<li class="chapter" data-level="4.0.8" data-path="funciones-y-sus-gráficas.html"><a href="funciones-y-sus-gráficas.html#categoría-h-modelado-y-aplicaciones-avanzadas"><i class="fa fa-check"></i><b>4.0.8</b> Categoría H: Modelado y Aplicaciones Avanzadas</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="límites-de-forma-gráfica-y-numérica.html"><a href="límites-de-forma-gráfica-y-numérica.html"><i class="fa fa-check"></i><b>5</b> Límites de forma Gráfica y Numérica</a>
+<ul>
+<li class="chapter" data-level="5.0.1" data-path="límites-de-forma-gráfica-y-numérica.html"><a href="límites-de-forma-gráfica-y-numérica.html#categoría-a-estimación-numérica-de-límites"><i class="fa fa-check"></i><b>5.0.1</b> Categoría A: Estimación Numérica de Límites</a></li>
+<li class="chapter" data-level="5.0.2" data-path="límites-de-forma-gráfica-y-numérica.html"><a href="límites-de-forma-gráfica-y-numérica.html#categoría-b-límites-por-lectura-gráfica"><i class="fa fa-check"></i><b>5.0.2</b> Categoría B: Límites por Lectura Gráfica</a></li>
+<li class="chapter" data-level="5.0.3" data-path="límites-de-forma-gráfica-y-numérica.html"><a href="límites-de-forma-gráfica-y-numérica.html#categoría-c-no-existencia-y-comportamiento-asintótico"><i class="fa fa-check"></i><b>5.0.3</b> Categoría C: No Existencia y Comportamiento Asintótico</a></li>
+<li class="chapter" data-level="5.0.4" data-path="límites-de-forma-gráfica-y-numérica.html"><a href="límites-de-forma-gráfica-y-numérica.html#categoría-d-preguntas-conceptuales-sobre-límites"><i class="fa fa-check"></i><b>5.0.4</b> Categoría D: Preguntas Conceptuales sobre Límites</a></li>
+<li class="chapter" data-level="5.0.5" data-path="límites-de-forma-gráfica-y-numérica.html"><a href="límites-de-forma-gráfica-y-numérica.html#categoría-e-funciones-compuestas-y-trozos-avanzados"><i class="fa fa-check"></i><b>5.0.5</b> Categoría E: Funciones Compuestas y Trozos Avanzados</a></li>
+<li class="chapter" data-level="5.0.6" data-path="límites-de-forma-gráfica-y-numérica.html"><a href="límites-de-forma-gráfica-y-numérica.html#categoría-f-aplicaciones-y-teorema-del-sándwich"><i class="fa fa-check"></i><b>5.0.6</b> Categoría F: Aplicaciones y Teorema del Sándwich</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html"><i class="fa fa-check"></i><b>6</b> Evaluar Límites Analíticamente</a>
+<ul>
+<li class="chapter" data-level="6.0.1" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-a-límites-por-sustitución-directa"><i class="fa fa-check"></i><b>6.0.1</b> Categoría A: Límites por Sustitución Directa</a></li>
+<li class="chapter" data-level="6.0.2" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-b-indeterminaciones-00-resueltas-por-factorización"><i class="fa fa-check"></i><b>6.0.2</b> Categoría B: Indeterminaciones 0/0 resueltas por Factorización</a></li>
+<li class="chapter" data-level="6.0.3" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-c-indeterminaciones-00-resueltas-por-racionalización"><i class="fa fa-check"></i><b>6.0.3</b> Categoría C: Indeterminaciones 0/0 resueltas por Racionalización</a></li>
+<li class="chapter" data-level="6.0.4" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-d-indeterminaciones-00-resueltas-por-fracciones-complejas"><i class="fa fa-check"></i><b>6.0.4</b> Categoría D: Indeterminaciones 0/0 resueltas por Fracciones Complejas</a></li>
+<li class="chapter" data-level="6.0.5" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-e-límites-trigonométricos-especiales"><i class="fa fa-check"></i><b>6.0.5</b> Categoría E: Límites Trigonométricos Especiales</a></li>
+<li class="chapter" data-level="6.0.6" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-f-preguntas-conceptuales-y-teoremas"><i class="fa fa-check"></i><b>6.0.6</b> Categoría F: Preguntas Conceptuales y Teoremas</a></li>
+<li class="chapter" data-level="6.0.7" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-g-límites-de-funciones-a-trozos"><i class="fa fa-check"></i><b>6.0.7</b> Categoría G: Límites de Funciones a Trozos</a></li>
+<li class="chapter" data-level="6.0.8" data-path="evaluar-límites-analíticamente.html"><a href="evaluar-límites-analíticamente.html#categoría-h-teorema-del-sándwich-y-cociente-de-diferencias"><i class="fa fa-check"></i><b>6.0.8</b> Categoría H: Teorema del Sándwich y Cociente de Diferencias</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="límites-infinitos.html"><a href="límites-infinitos.html"><i class="fa fa-check"></i><b>7</b> Límites Infinitos</a>
+<ul>
+<li class="chapter" data-level="7.0.1" data-path="límites-infinitos.html"><a href="límites-infinitos.html#categoría-a-límites-infinitos-desde-gráficos"><i class="fa fa-check"></i><b>7.0.1</b> Categoría A: Límites Infinitos desde Gráficos</a></li>
+<li class="chapter" data-level="7.0.2" data-path="límites-infinitos.html"><a href="límites-infinitos.html#categoría-b-identificación-analítica-de-asíntotas-verticales"><i class="fa fa-check"></i><b>7.0.2</b> Categoría B: Identificación Analítica de Asíntotas Verticales</a></li>
+<li class="chapter" data-level="7.0.3" data-path="límites-infinitos.html"><a href="límites-infinitos.html#categoría-c-evaluación-analítica-de-límites-infinitos"><i class="fa fa-check"></i><b>7.0.3</b> Categoría C: Evaluación Analítica de Límites Infinitos</a></li>
+<li class="chapter" data-level="7.0.4" data-path="límites-infinitos.html"><a href="límites-infinitos.html#categoría-d-aspectos-conceptuales-y-formales"><i class="fa fa-check"></i><b>7.0.4</b> Categoría D: Aspectos Conceptuales y Formales</a></li>
+<li class="chapter" data-level="7.0.5" data-path="límites-infinitos.html"><a href="límites-infinitos.html#categoría-e-aplicaciones-del-mundo-real"><i class="fa fa-check"></i><b>7.0.5</b> Categoría E: Aplicaciones del Mundo Real</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><i class="fa fa-check"></i><b>8</b> Conceptos y Teoremas sobre Límites y Continuidad</a>
+<ul>
+<li class="chapter" data-level="8.0.1" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-a-definición-y-noción-de-límite"><i class="fa fa-check"></i><b>8.0.1</b> Categoría A: Definición y Noción de Límite</a></li>
+<li class="chapter" data-level="8.0.2" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-b-leyes-y-propiedades-de-los-límites"><i class="fa fa-check"></i><b>8.0.2</b> Categoría B: Leyes y Propiedades de los Límites</a></li>
+<li class="chapter" data-level="8.0.3" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-c-límites-laterales-y-existencia"><i class="fa fa-check"></i><b>8.0.3</b> Categoría C: Límites Laterales y Existencia</a></li>
+<li class="chapter" data-level="8.0.4" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-d-teorema-del-sándwich"><i class="fa fa-check"></i><b>8.0.4</b> Categoría D: Teorema del Sándwich</a></li>
+<li class="chapter" data-level="8.0.5" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-e-concepto-de-continuidad"><i class="fa fa-check"></i><b>8.0.5</b> Categoría E: Concepto de Continuidad</a></li>
+<li class="chapter" data-level="8.0.6" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-f-clasificación-de-discontinuidades"><i class="fa fa-check"></i><b>8.0.6</b> Categoría F: Clasificación de Discontinuidades</a></li>
+<li class="chapter" data-level="8.0.7" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-g-teorema-del-valor-intermedio"><i class="fa fa-check"></i><b>8.0.7</b> Categoría G: Teorema del Valor Intermedio</a></li>
+<li class="chapter" data-level="8.0.8" data-path="conceptos-y-teoremas-sobre-límites-y-continuidad.html"><a href="conceptos-y-teoremas-sobre-límites-y-continuidad.html#categoría-h-límites-infinitos-y-asíntotas"><i class="fa fa-check"></i><b>8.0.8</b> Categoría H: Límites Infinitos y Asíntotas</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="resolución-de-problemas---capítulo-1.html"><a href="resolución-de-problemas---capítulo-1.html"><i class="fa fa-check"></i><b>9</b> Resolución de Problemas - Capítulo 1</a>
+<ul>
+<li class="chapter" data-level="9.0.1" data-path="resolución-de-problemas---capítulo-1.html"><a href="resolución-de-problemas---capítulo-1.html#categoría-a-problema-de-la-recta-tangente-a-la-parábola"><i class="fa fa-check"></i><b>9.0.1</b> Categoría A: Problema de la Recta Tangente a la Parábola</a></li>
+<li class="chapter" data-level="9.0.2" data-path="resolución-de-problemas---capítulo-1.html"><a href="resolución-de-problemas---capítulo-1.html#categoría-b-indeterminaciones-con-parámetros-y-mayor-entero"><i class="fa fa-check"></i><b>9.0.2</b> Categoría B: Indeterminaciones con Parámetros y Mayor Entero</a></li>
+<li class="chapter" data-level="9.0.3" data-path="resolución-de-problemas---capítulo-1.html"><a href="resolución-de-problemas---capítulo-1.html#categoría-c-geometría-de-intersecciones-de-curvas-y-sándwich"><i class="fa fa-check"></i><b>9.0.3</b> Categoría C: Geometría de Intersecciones de Curvas y Sándwich</a></li>
+<li class="chapter" data-level="9.0.4" data-path="resolución-de-problemas---capítulo-1.html"><a href="resolución-de-problemas---capítulo-1.html#categoría-d-función-pulso-y-límites-de-la-delta-de-dirac"><i class="fa fa-check"></i><b>9.0.4</b> Categoría D: Función Pulso y Límites de la Delta de Dirac</a></li>
+<li class="chapter" data-level="9.0.5" data-path="resolución-de-problemas---capítulo-1.html"><a href="resolución-de-problemas---capítulo-1.html#categoría-e-geometría-de-polígonos-cotas-formales-y-aplicación-física"><i class="fa fa-check"></i><b>9.0.5</b> Categoría E: Geometría de Polígonos, Cotas Formales y Aplicación Física</a></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="continuidad-y-límites-laterales.html"><a href="continuidad-y-límites-laterales.html"><i class="fa fa-check"></i><b>10</b> Continuidad y Límites Laterales</a>
+<ul>
+<li class="chapter" data-level="10.0.1" data-path="continuidad-y-límites-laterales.html"><a href="continuidad-y-límites-laterales.html#categoría-a-evaluación-de-límites-laterales"><i class="fa fa-check"></i><b>10.0.1</b> Categoría A: Evaluación de Límites Laterales</a></li>
+<li class="chapter" data-level="10.0.2" data-path="continuidad-y-límites-laterales.html"><a href="continuidad-y-límites-laterales.html#categoría-b-intervalos-de-continuidad-y-discontinuidades"><i class="fa fa-check"></i><b>10.0.2</b> Categoría B: Intervalos de Continuidad y Discontinuidades</a></li>
+<li class="chapter" data-level="10.0.3" data-path="continuidad-y-límites-laterales.html"><a href="continuidad-y-límites-laterales.html#categoría-c-calibración-de-constantes-para-continuidad"><i class="fa fa-check"></i><b>10.0.3</b> Categoría C: Calibración de Constantes para Continuidad</a></li>
+<li class="chapter" data-level="10.0.4" data-path="continuidad-y-límites-laterales.html"><a href="continuidad-y-límites-laterales.html#categoría-d-teorema-del-valor-intermedio-tvi"><i class="fa fa-check"></i><b>10.0.4</b> Categoría D: Teorema del Valor Intermedio (TVI)</a></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><i class="fa fa-check"></i><b>11</b> La Derivada y el Problema de la Recta Tangente - Sección 2.1</a>
+<ul>
+<li class="chapter" data-level="11.0.1" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-a-estimación-geométrica-de-pendientes-y-desigualdades"><i class="fa fa-check"></i><b>11.0.1</b> Categoría A: Estimación Geométrica de Pendientes y Desigualdades</a></li>
+<li class="chapter" data-level="11.0.2" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-b-pendiente-de-la-recta-tangente-en-un-punto-mediante-límite"><i class="fa fa-check"></i><b>11.0.2</b> Categoría B: Pendiente de la Recta Tangente en un Punto mediante Límite</a></li>
+<li class="chapter" data-level="11.0.3" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-c-cálculo-analítico-de-derivadas-por-la-definición-de-límite"><i class="fa fa-check"></i><b>11.0.3</b> Categoría C: Cálculo Analítico de Derivadas por la Definición de Límite</a></li>
+<li class="chapter" data-level="11.0.4" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-d-ecuaciones-de-rectas-tangentes-y-visualización"><i class="fa fa-check"></i><b>11.0.4</b> Categoría D: Ecuaciones de Rectas Tangentes y Visualización</a></li>
+<li class="chapter" data-level="11.0.5" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-e-rectas-tangentes-paralelas-y-tangentes-desde-puntos-externos"><i class="fa fa-check"></i><b>11.0.5</b> Categoría E: Rectas Tangentes Paralelas y Tangentes desde Puntos Externos</a></li>
+<li class="chapter" data-level="11.0.6" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-f-relación-gráfica-entre-f-y-f"><i class="fa fa-check"></i><b>11.0.6</b> Categoría F: Relación Gráfica entre <span class="math inline">\(f\)</span> y <span class="math inline">\(f&#39;\)</span></a></li>
+<li class="chapter" data-level="11.0.7" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-g-continuidad-vs.-derivabilidad-y-análisis-de-puntos-singulares"><i class="fa fa-check"></i><b>11.0.7</b> Categoría G: Continuidad vs. Derivabilidad y Análisis de Puntos Singulares</a></li>
+<li class="chapter" data-level="11.0.8" data-path="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html"><a href="la-derivada-y-el-problema-de-la-recta-tangente---sección-2.html#categoría-h-derivadas-laterales-teoremas-y-límites-especiales"><i class="fa fa-check"></i><b>11.0.8</b> Categoría H: Derivadas Laterales, Teoremas y Límites Especiales</a></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html"><a href="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html"><i class="fa fa-check"></i><b>12</b> Reglas Básicas de Derivación y Razón de Cambio - Sección 2.2</a>
+<ul>
+<li class="chapter" data-level="12.0.1" data-path="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html"><a href="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html#categoría-a-estimación-geométrica-tangentes-y-parámetros-usando-plotly"><i class="fa fa-check"></i><b>12.0.1</b> Categoría A: Estimación Geométrica, Tangentes y Parámetros usando Plotly</a></li>
+<li class="chapter" data-level="12.0.2" data-path="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html"><a href="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html#categoría-b-reglas-de-derivabilidad-para-funciones-polinomiales-y-potenciales"><i class="fa fa-check"></i><b>12.0.2</b> Categoría B: Reglas de Derivabilidad para Funciones Polinomiales y Potenciales</a></li>
+<li class="chapter" data-level="12.0.3" data-path="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html"><a href="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html#categoría-c-pendientes-analíticas-y-derivación-de-formas-racionales"><i class="fa fa-check"></i><b>12.0.3</b> Categoría C: Pendientes Analíticas y Derivación de Formas Racionales</a></li>
+<li class="chapter" data-level="12.0.4" data-path="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html"><a href="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html#categoría-d-derivadas-de-funciones-trigonométricas-y-exponentes-fraccionarios"><i class="fa fa-check"></i><b>12.0.4</b> Categoría D: Derivadas de Funciones Trigonométricas y Exponentes Fraccionarios</a></li>
+<li class="chapter" data-level="12.0.5" data-path="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html"><a href="reglas-básicas-de-derivación-y-razón-de-cambio---sección-2.html#categoría-e-razones-de-cambio-derivabilidad-y-aplicaciones-prácticas"><i class="fa fa-check"></i><b>12.0.5</b> Categoría E: Razones de Cambio, Derivabilidad y Aplicaciones Prácticas</a></li>
+</ul></li>
+<li class="chapter" data-level="13" data-path="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html"><a href="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html"><i class="fa fa-check"></i><b>13</b> Reglas del Producto, del Cociente y Derivadas de Orden Superior - Sección 2.3</a>
+<ul>
+<li class="chapter" data-level="13.0.1" data-path="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html"><a href="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html#categoría-a-reglas-del-producto-cociente-y-rectas-tangentes-con-plotly"><i class="fa fa-check"></i><b>13.0.1</b> Categoría A: Reglas del Producto, Cociente y Rectas Tangentes con Plotly</a></li>
+<li class="chapter" data-level="13.0.2" data-path="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html"><a href="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html#categoría-b-aplicación-práctica-de-reglas-de-producto-y-cociente"><i class="fa fa-check"></i><b>13.0.2</b> Categoría B: Aplicación Práctica de Reglas de Producto y Cociente</a></li>
+<li class="chapter" data-level="13.0.3" data-path="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html"><a href="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html#categoría-c-derivación-simplificada-expresiones-algebraicas-y-curvas-racionales"><i class="fa fa-check"></i><b>13.0.3</b> Categoría C: Derivación Simplificada, Expresiones Algebraicas y Curvas Racionales</a></li>
+<li class="chapter" data-level="13.0.4" data-path="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html"><a href="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html#categoría-d-derivadas-de-orden-superior-y-ecuaciones-diferenciales"><i class="fa fa-check"></i><b>13.0.4</b> Categoría D: Derivadas de Orden Superior y Ecuaciones Diferenciales</a></li>
+<li class="chapter" data-level="13.0.5" data-path="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html"><a href="reglas-del-producto-del-cociente-y-derivadas-de-orden-superior---sección-2.html#categoría-e-aplicaciones-físicas-análisis-gráfico-y-discusión-de-teoremas"><i class="fa fa-check"></i><b>13.0.5</b> Categoría E: Aplicaciones Físicas, Análisis Gráfico y Discusión de Teoremas</a></li>
+</ul></li>
+<li class="chapter" data-level="14" data-path="funciones-trigonométricas-inversas-derivación.html"><a href="funciones-trigonométricas-inversas-derivación.html"><i class="fa fa-check"></i><b>14</b> Funciones Trigonométricas Inversas: Derivación</a></li>
+<li class="chapter" data-level="15" data-path="método-de-newton.html"><a href="método-de-newton.html"><i class="fa fa-check"></i><b>15</b> Método de Newton</a></li>
+<li class="chapter" data-level="16" data-path="área-y-sumas-de-riemann.html"><a href="área-y-sumas-de-riemann.html"><i class="fa fa-check"></i><b>16</b> Área y Sumas de Riemann</a></li>
+<li class="chapter" data-level="17" data-path="integrales-definidas.html"><a href="integrales-definidas.html"><i class="fa fa-check"></i><b>17</b> Integrales Definidas</a></li>
+<li class="chapter" data-level="18" data-path="teorema-fundamental-del-cálculo.html"><a href="teorema-fundamental-del-cálculo.html"><i class="fa fa-check"></i><b>18</b> Teorema Fundamental del Cálculo</a></li>
+<li class="chapter" data-level="19" data-path="integración-por-sustitución.html"><a href="integración-por-sustitución.html"><i class="fa fa-check"></i><b>19</b> Integración por Sustitución</a></li>
+<li class="chapter" data-level="20" data-path="solución-de-problemas.html"><a href="solución-de-problemas.html"><i class="fa fa-check"></i><b>20</b> Solución de Problemas</a></li>
+<li class="divider"></li>
+<li><a href="https://bookdown.org" target="blank">Publicado con bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Evaluación: Solución de Problemas (Integración)</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="desigualdades" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">Capítulo 3</span> Desigualdades<a href="desigualdades.html#desigualdades" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<iframe src="https://johnjairoshiny.shinyapps.io/DESIGUALDADV3/?showcase=0" width="672" height="600px" data-external="1">
+</iframe>
+<div class="quiz-placeholder" data-qid="quiz_Pregunta13_1"></div>
+<script>
+window.quizRegistry = window.quizRegistry || [];
+window.quizRegistry.push({
+  qid: "quiz_Pregunta13_1",
+  text: "Suponga la inecuación <span class=\"math display\">\\[\\dfrac{2x+1}{8}<\\dfrac{3x-4}{3} .\\]</span> Seleccione sólo las afirmaciones correctas para la inecuación :",
+  answers: [{"text":"<span class=\"math inline\">\\(x=-2\\)</span> es solución de la inecuación","correct":false,"originalIndex":0},{"text":"<span class=\"math inline\">\\(x=3\\)</span> es solución de la inecuación","correct":true,"originalIndex":1},{"text":"<span class=\"math inline\">\\(x=0\\)</span> no es solución de la inecuación","correct":true,"originalIndex":2},{"text":"<span class=\"math inline\">\\(x=1.8\\)</span> no es solución de la inecuación","correct":true,"originalIndex":3},{"text":"<span class=\"math inline\">\\(x=4\\)</span> es solución de la inecuación","correct":true,"originalIndex":4},{"text":"<span class=\"math inline\">\\(x=7\\)</span> es solución de la inecuación","correct":true,"originalIndex":5},{"text":"<span class=\"math inline\">\\(\\dfrac{5}{4}\\)</span> no es solución de la inecuación","correct":true,"originalIndex":6},{"text":"<span class=\"math inline\">\\(\\dfrac{3}{2}\\)</span> es solución de la inecuación","correct":false,"originalIndex":7},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( \\dfrac{35}{18},+\\infty \\right)\\)</span> son solución de la inecuación ","correct":true,"originalIndex":8},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left(-\\infty,\\dfrac{35}{18} \\right)\\)</span> no son solución de la inecuación ","correct":true,"originalIndex":9}],
+  allowRetry: true,
+  correctMsg: "Correcto!",
+  incorrectMsg: "Incorrecto",
+  submitButton: "Enviar Respuesta",
+  inputType: "checkbox",
+  randomOrder: true,
+  isRank: false
+});
+</script>
+<div class="quiz-placeholder" data-qid="quiz_Pregunta14_2"></div>
+<script>
+window.quizRegistry = window.quizRegistry || [];
+window.quizRegistry.push({
+  qid: "quiz_Pregunta14_2",
+  text: "Suponga la inecuación <span class=\"math display\">\\[5x-4<12. \\]</span> Seleccione sólo las afirmaciones correctas para la inecuación :",
+  answers: [{"text":"<span class=\"math inline\">\\(x=-2\\)</span> es solución de la inecuación","correct":true,"originalIndex":0},{"text":"<span class=\"math inline\">\\(x=3\\)</span> es solución de la inecuación","correct":true,"originalIndex":1},{"text":"<span class=\"math inline\">\\(x=0\\)</span> es solución de la inecuación","correct":true,"originalIndex":2},{"text":"<span class=\"math inline\">\\(x=1.8\\)</span> es solución de la inecuación","correct":true,"originalIndex":3},{"text":"<span class=\"math inline\">\\(x=4\\)</span> no es solución de la inecuación","correct":true,"originalIndex":4},{"text":"<span class=\"math inline\">\\(x=7\\)</span> no es solución de la inecuación","correct":true,"originalIndex":5},{"text":"<span class=\"math inline\">\\(\\dfrac{5}{4}\\)</span> es solución de la inecuación","correct":true,"originalIndex":6},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left(-\\infty,\\dfrac{16}{5} \\right)\\)</span> son solución de la inecuación ","correct":true,"originalIndex":7},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( \\dfrac{16}{5},+\\infty \\right)\\)</span> no son solución de la inecuación ","correct":true,"originalIndex":8},{"text":"<span class=\"math inline\">\\(\\dfrac{3}{2}\\)</span> es solución de la inecuación","correct":true,"originalIndex":9}],
+  allowRetry: true,
+  correctMsg: "Correcto!",
+  incorrectMsg: "Incorrecto",
+  submitButton: "Enviar Respuesta",
+  inputType: "checkbox",
+  randomOrder: true,
+  isRank: false
+});
+</script>
+<div class="quiz-placeholder" data-qid="quiz_Pregunta15_3"></div>
+<script>
+window.quizRegistry = window.quizRegistry || [];
+window.quizRegistry.push({
+  qid: "quiz_Pregunta15_3",
+  text: "Suponga que el conjunto solución de una inecuación  es:\n\n<span class=\"math display\">\\[x \\in \\ \\left(-\\infty,-2 \\right). \\]</span>\n\nSeleccione sólo las afirmaciones correctas:",
+  answers: [{"text":"<span class=\"math inline\">\\(x < -2\\)</span> es representación del conjunto solución","correct":true,"originalIndex":0},{"text":"<span class=\"math inline\">\\(-2x>4\\)</span> es representación del conjunto solución","correct":true,"originalIndex":1},{"text":"<span class=\"math inline\">\\(8< -4x\\)</span> es representación del conjunto solución","correct":true,"originalIndex":2},{"text":"<span class=\"math inline\">\\(-2 > x\\)</span> es representación del conjunto solución","correct":true,"originalIndex":3},{"text":"<span class=\"math inline\">\\(-x < 2\\)</span> no es representación del conjunto solución","correct":true,"originalIndex":4},{"text":"<span class=\"math inline\">\\(3x < -6\\)</span> es representación del conjunto solución","correct":true,"originalIndex":5},{"text":"<span class=\"math inline\">\\(\\dfrac{5}{4}\\)</span> no está en el conjunto solución","correct":true,"originalIndex":6},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left(-\\infty,\\dfrac{-16}{8} \\right)\\)</span> están contenidos en el conjunto solución","correct":true,"originalIndex":7},{"text":"<span class=\"math inline\">\\(\\dfrac{3}{2}\\)</span> no está en el conjunto solución","correct":true,"originalIndex":8}],
+  allowRetry: true,
+  correctMsg: "Correcto!",
+  incorrectMsg: "Incorrecto",
+  submitButton: "Enviar Respuesta",
+  inputType: "checkbox",
+  randomOrder: true,
+  isRank: false
+});
+</script>
+<div class="quiz-placeholder" data-qid="quiz_Pregunta16_4"></div>
+<script>
+window.quizRegistry = window.quizRegistry || [];
+window.quizRegistry.push({
+  qid: "quiz_Pregunta16_4",
+  text: "Suponga la inecuación <span class=\"math display\">\\[3x-8<5x+5. \\]</span> Seleccione sólo las afirmaciones correctas para la inecuación :",
+  answers: [{"text":"<span class=\"math inline\">\\(x=-2\\)</span> es solución de la inecuación","correct":true,"originalIndex":0},{"text":"<span class=\"math inline\">\\(x=3\\)</span> es solución de la inecuación","correct":true,"originalIndex":1},{"text":"<span class=\"math inline\">\\(x=0\\)</span> es solución de la inecuación","correct":true,"originalIndex":2},{"text":"<span class=\"math inline\">\\(x=-18\\)</span> es solución de la inecuación","correct":false,"originalIndex":3},{"text":"<span class=\"math inline\">\\(x=4\\)</span> no es solución de la inecuación","correct":false,"originalIndex":4},{"text":"<span class=\"math inline\">\\(x=7\\)</span> no es solución de la inecuación","correct":false,"originalIndex":5},{"text":"<span class=\"math inline\">\\(\\dfrac{5}{4}\\)</span> es solución de la inecuación","correct":true,"originalIndex":6},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left(-\\infty,\\dfrac{16}{5} \\right)\\)</span> son solución de la inecuación ","correct":false,"originalIndex":7},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( \\dfrac{16}{5},+\\infty \\right)\\)</span> son solución de la inecuación ","correct":true,"originalIndex":8},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( \\dfrac{-13}{2},+\\infty \\right)\\)</span> son solución de la inecuación ","correct":true,"originalIndex":9},{"text":"<span class=\"math inline\">\\(\\dfrac{3}{2}\\)</span> es solución de la inecuación","correct":true,"originalIndex":10}],
+  allowRetry: true,
+  correctMsg: "Correcto!",
+  incorrectMsg: "Incorrecto",
+  submitButton: "Enviar Respuesta",
+  inputType: "checkbox",
+  randomOrder: true,
+  isRank: false
+});
+</script>
+<div class="quiz-placeholder" data-qid="quiz_Pregunta17_5"></div>
+<script>
+window.quizRegistry = window.quizRegistry || [];
+window.quizRegistry.push({
+  qid: "quiz_Pregunta17_5",
+  text: "Suponga la inecuación <span class=\"math display\">\\[-1<1-2x<3. \\]</span> Seleccione sólo las afirmaciones correctas para la inecuación :",
+  answers: [{"text":"<span class=\"math inline\">\\(x=-2\\)</span> es solución de la inecuación","correct":false,"originalIndex":0},{"text":"<span class=\"math inline\">\\(x=3\\)</span> es solución de la inecuación","correct":false,"originalIndex":1},{"text":"<span class=\"math inline\">\\(x=0\\)</span> es solución de la inecuación","correct":true,"originalIndex":2},{"text":"<span class=\"math inline\">\\(x=-1\\)</span> es solución de la inecuación","correct":false,"originalIndex":3},{"text":"<span class=\"math inline\">\\(x=4\\)</span> es solución de la inecuación","correct":false,"originalIndex":4},{"text":"<span class=\"math inline\">\\(x=7\\)</span> es solución de la inecuación","correct":false,"originalIndex":5},{"text":"<span class=\"math inline\">\\(\\dfrac{5}{6}\\)</span> es solución de la inecuación","correct":true,"originalIndex":6},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left(-1,1 \\right)\\)</span> son solución de la inecuación","correct":true,"originalIndex":7},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( 1,+\\infty \\right)\\)</span> no son solución de la inecuación ","correct":true,"originalIndex":8},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( -\\infty , -1\\right)\\)</span> no son solución de la inecuación ","correct":true,"originalIndex":9},{"text":"<span class=\"math inline\">\\(\\dfrac{3}{2}\\)</span> no es solución de la inecuación","correct":true,"originalIndex":10}],
+  allowRetry: true,
+  correctMsg: "Correcto!",
+  incorrectMsg: "Incorrecto",
+  submitButton: "Enviar Respuesta",
+  inputType: "checkbox",
+  randomOrder: true,
+  isRank: false
+});
+</script>
+<div class="quiz-placeholder" data-qid="quiz_Pregunta18_6"></div>
+<script>
+window.quizRegistry = window.quizRegistry || [];
+window.quizRegistry.push({
+  qid: "quiz_Pregunta18_6",
+  text: "Suponga la inecuación <span class=\"math display\">\\[-7<2x+1<19. \\]</span> Seleccione sólo las afirmaciones correctas para la inecuación :",
+  answers: [{"text":"<span class=\"math inline\">\\(x=-12\\)</span> es solución de la inecuación","correct":false,"originalIndex":0},{"text":"<span class=\"math inline\">\\(x=9\\)</span> es solución de la inecuación","correct":false,"originalIndex":1},{"text":"<span class=\"math inline\">\\(x=-4\\)</span> es solución de la inecuación","correct":false,"originalIndex":2},{"text":"<span class=\"math inline\">\\(x=-14\\)</span> es solución de la inecuación","correct":false,"originalIndex":3},{"text":"<span class=\"math inline\">\\(x=14\\)</span> es solución de la inecuación","correct":false,"originalIndex":4},{"text":"<span class=\"math inline\">\\(x=27\\)</span> es solución de la inecuación","correct":false,"originalIndex":5},{"text":"<span class=\"math inline\">\\(\\dfrac{5}{6}\\)</span> es solución de la inecuación","correct":true,"originalIndex":6},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left[-4,9 \\right)\\)</span> son solución de la inecuación","correct":false,"originalIndex":7},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( 9,+\\infty \\right)\\)</span> no son solución de la inecuación ","correct":true,"originalIndex":8},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( -\\infty , -4\\right)\\)</span> no son solución de la inecuación ","correct":true,"originalIndex":9},{"text":"<span class=\"math inline\">\\(\\dfrac{3}{2}\\)</span> no es solución de la inecuación","correct":false,"originalIndex":10}],
+  allowRetry: true,
+  correctMsg: "Correcto!",
+  incorrectMsg: "Incorrecto",
+  submitButton: "Enviar Respuesta",
+  inputType: "checkbox",
+  randomOrder: true,
+  isRank: false
+});
+</script>
+<div class="quiz-placeholder" data-qid="quiz_Pregunta20_7"></div>
+<script>
+window.quizRegistry = window.quizRegistry || [];
+window.quizRegistry.push({
+  qid: "quiz_Pregunta20_7",
+  text: "Suponga la inecuación <span class=\"math display\">\\[8x+4<16+5x. \\]</span> Seleccione sólo las afirmaciones correctas para la inecuación :",
+  answers: [{"text":"<span class=\"math inline\">\\(x=-1.2\\)</span> es solución de la inecuación","correct":true,"originalIndex":0},{"text":"<span class=\"math inline\">\\(x=9\\)</span> es solución de la inecuación","correct":false,"originalIndex":1},{"text":"<span class=\"math inline\">\\(x=-4\\)</span> es solución de la inecuación","correct":true,"originalIndex":2},{"text":"<span class=\"math inline\">\\(x=-14\\)</span> es solución de la inecuación","correct":true,"originalIndex":3},{"text":"<span class=\"math inline\">\\(x=14\\)</span> es solución de la inecuación","correct":false,"originalIndex":4},{"text":"<span class=\"math inline\">\\(x=27\\)</span> es solución de la inecuación","correct":false,"originalIndex":5},{"text":"<span class=\"math inline\">\\(\\dfrac{5}{6}\\)</span> es solución de la inecuación","correct":true,"originalIndex":6},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left[4,9 \\right)\\)</span> no son solución de la inecuación","correct":true,"originalIndex":7},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left[4,+\\infty \\right)\\)</span> no son solución de la inecuación ","correct":true,"originalIndex":8},{"text":"Los <span class=\"math inline\">\\(x \\in \\ \\left( -\\infty , 4\\right)\\)</span> son solución de la inecuación ","correct":true,"originalIndex":9},{"text":"<span class=\"math inline\">\\(\\dfrac{3}{2}\\)</span> es solución de la inecuación","correct":true,"originalIndex":10}],
+  allowRetry: true,
+  correctMsg: "Correcto!",
+  incorrectMsg: "Incorrecto",
+  submitButton: "Enviar Respuesta",
+  inputType: "checkbox",
+  randomOrder: true,
+  isRank: false
+});
+</script>
+
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="conjuntos-1.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="funciones-y-sus-gráficas.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": false
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["calculo-evaluacion-conceptos.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  },
+  "info": true
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
